@@ -2,6 +2,7 @@ package com.sayooj.expensetracker.service;
 
 import com.sayooj.expensetracker.exception.ExpenseNotFoundException;
 import com.sayooj.expensetracker.model.Expense;
+import com.sayooj.expensetracker.repository.InMemoryExpenseRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +19,7 @@ public class ExpenseServiceTest {
     private ExpenseService expenseService;
     @BeforeEach
     void setUp(){
-        expenseService=new ExpenseService();
+        expenseService=new ExpenseService(new InMemoryExpenseRepository());
     }
 
     @Test

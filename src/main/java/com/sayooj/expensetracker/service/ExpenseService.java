@@ -3,47 +3,42 @@ package com.sayooj.expensetracker.service;
 import com.sayooj.expensetracker.exception.ExpenseNotFoundException;
 import com.sayooj.expensetracker.model.Category;
 import com.sayooj.expensetracker.model.Expense;
+import com.sayooj.expensetracker.repository.ExpenseRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
+
 
 public class ExpenseService {
-    private final Map<Long, Expense> expenses = new LinkedHashMap<>();
-    private long nextId = 1L;
+    private  final ExpenseRepository expenseRepository;
+    public ExpenseService(ExpenseRepository expenseRepository){
+        this.expenseRepository=expenseRepository;
+    }
 
     public Expense addExpense(String desc, BigDecimal amount, Category category, LocalDate date) {
-        Long id = nextId;
-        Expense expense = new Expense(id, amount, category, desc, date);
-        expenses.put(id, expense);
-        nextId++;
-        return expense;
+        Expense expense=new Expense(null,amount,category, desc, date);
+        return expenseRepository.save(expense);
     }
 
     public List<Expense> getAllExpenses() {
-        return new ArrayList<>(expenses.values());
+        return expenseRepository.findAll();
     }
 
     public Expense getExpenseById(Long id) {
         if(id==null){
             throw new IllegalArgumentException("the id can't be null");
         }
-        Expense expense = expenses.get(id);
-        if (expense == null) {
-            throw new ExpenseNotFoundException("the expense with " + id + " doesn't exists");
-        }
-        return expense;
+
+        return expenseRepository.findById(id).orElseThrow(()-> new ExpenseNotFoundException("the expense with id doesn't exists"));
     }
 
     public void deleteExpense(Long id) {
         if(id==null){
             throw new IllegalArgumentException("the id can't be null");
         }
-        if (expenses.remove(id) == null) {
-            throw new ExpenseNotFoundException("there is no expense with " + id + " to be deleted");
+        if (!expenseRepository.deleteById(id)) {
+            throw new ExpenseNotFoundException("There is no expense with id " + id + " to be deleted");
         }
     }
 
@@ -51,7 +46,7 @@ public class ExpenseService {
         if(category==null) {
         throw new IllegalArgumentException("the category can't be empty");
         }
-        return expenses.values().stream().filter(expense -> expense.getCategory()==category).toList();
+        return expenseRepository.findAll().stream().filter(expense -> expense.getCategory()==category).toList();
 
     }
 
@@ -60,7 +55,7 @@ public class ExpenseService {
             throw  new IllegalArgumentException("Month must be between 1 to 12");
 
         }
-        return expenses.values().stream().filter(expense -> expense.getDate().getMonthValue()==month && expense.getDate().getYear()==year).toList();
+        return expenseRepository.findAll().stream().filter(expense -> expense.getDate().getMonthValue()==month && expense.getDate().getYear()==year).toList();
 
     }
     public BigDecimal getTotalExpenseByMonth(int year,int month){
