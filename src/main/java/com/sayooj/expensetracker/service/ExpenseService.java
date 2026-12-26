@@ -4,12 +4,13 @@ import com.sayooj.expensetracker.exception.ExpenseNotFoundException;
 import com.sayooj.expensetracker.model.Category;
 import com.sayooj.expensetracker.model.Expense;
 import com.sayooj.expensetracker.repository.ExpenseRepository;
+import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-
+@Service
 public class ExpenseService {
     private  final ExpenseRepository expenseRepository;
     public ExpenseService(ExpenseRepository expenseRepository){

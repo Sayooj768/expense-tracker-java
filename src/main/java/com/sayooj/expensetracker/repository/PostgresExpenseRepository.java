@@ -2,18 +2,20 @@ package com.sayooj.expensetracker.repository;
 
 import com.sayooj.expensetracker.model.Category;
 import com.sayooj.expensetracker.model.Expense;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Repository;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
+@Repository
 public class PostgresExpenseRepository implements ExpenseRepository{
     private final String url;
     private final String user;
     private final String password;
 
-    public PostgresExpenseRepository(String url,String user,String password){
+    public PostgresExpenseRepository(@Value("${db.url}") String url, @Value("${db.user}") String user, @Value("${db.password}") String password){
         this.url=url;
         this.user=user;
         this.password=password;
@@ -52,19 +54,20 @@ public class PostgresExpenseRepository implements ExpenseRepository{
 
     @Override
     public List<Expense> findAll() {
-        String sql="SELECT * FROM expenses ORDER BY id";
-        List<Expense> expenses=new ArrayList<>();
-        try(Connection conn= DriverManager.getConnection(url,user,password);
-            PreparedStatement smnt= conn.prepareStatement(sql);
-            ResultSet rs= smnt.executeQuery();){
+        String sql = "SELECT * FROM expenses ORDER BY id";
+        List<Expense> expenses = new ArrayList<>();
+        try (Connection conn = DriverManager.getConnection(url, user, password);
+             PreparedStatement smnt = conn.prepareStatement(sql);
+             ResultSet rs = smnt.executeQuery();) {
 
-            while (rs.next()){
+            while (rs.next()) {
                 expenses.add(mapRow(rs));
             }
+            return expenses;
         } catch (SQLException e) {
             throw new RuntimeException(e);
+
         }
-        return expenses;
     }
 
     @Override
