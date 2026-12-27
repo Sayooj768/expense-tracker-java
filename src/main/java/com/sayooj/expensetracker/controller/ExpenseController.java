@@ -3,6 +3,7 @@ package com.sayooj.expensetracker.controller;
 import com.sayooj.expensetracker.dto.CreateExpenseRequest;
 import com.sayooj.expensetracker.model.Expense;
 import com.sayooj.expensetracker.service.ExpenseService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ public class ExpenseController {
     }
 
     @PostMapping
-    public ResponseEntity<Expense> createExpense(@RequestBody CreateExpenseRequest request){
+    public ResponseEntity<Expense> createExpense(@RequestBody @Valid CreateExpenseRequest request){
         Expense saved= expenseService.addExpense(request.description(),request.amount(),request.category(),request.date());
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }

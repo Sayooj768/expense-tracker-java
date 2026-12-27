@@ -1,0 +1,53 @@
+[33mcommit 095f79225723efc9f88f42c8486ae1c299659c95[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mphase-3-spring-boot[m[33m, [m[1;31morigin/phase-3-spring-boot[m[33m)[m
+Author: sayooj <sayoojcs725@gmail.com>
+Date:   Sat Dec 26 22:44:47 2026 +0530
+
+    feat: add REST API endpoints for expenses (GET, POST, DELETE)
+
+[33mcommit 326788093dcc43958c4b0608c4ec593b5cca936e[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m
+Author: sayooj <sayoojcs725@gmail.com>
+Date:   Mon Dec 7 21:12:10 2026 +0530
+
+    feat(persistence): add PostgreSQL JDBC repository and update documentation
+
+[33mcommit 6717b546ea3e044f94c05d29da3f033330ce0770[m
+Author: sayooj <sayoojcs725@gmail.com>
+Date:   Sat Dec 5 22:12:45 2026 +0530
+
+    add readme.md
+
+[33mcommit 0a691d7127d5ea0012a35f5ff5750caf4a8b63ca[m
+Author: sayooj <sayoojcs725@gmail.com>
+Date:   Sat Dec 5 22:07:29 2026 +0530
+
+    test(service):add JUnit 5unit test for ExpenseService
+
+[33mcommit 16e9b8baaacd68430ddc4e5bbedc0e41dd0cd995[m
+Author: sayooj <sayoojcs725@gmail.com>
+Date:   Sat Dec 5 17:47:49 2026 +0530
+
+    feat(ConsoleUI):implemented ConsoleUI with error handling and wire Main
+
+[33mcommit cb495c7bdcab887d6b251a37746057199357ba7e[m
+Author: sayooj <sayoojcs725@gmail.com>
+Date:   Fri Dec 4 19:57:35 2026 +0530
+
+    feat(service):add ExpenseNotFoundException and ExpenseService CRUD with stream analytics
+
+[33mcommit 21972608bb4563ebb3dc8df1db3eb78e74a98742[m
+Author: sayooj <sayoojcs725@gmail.com>
+Date:   Fri Dec 4 09:12:11 2026 +0530
+
+    feat(model):add Category enum and Expense entity
+
+[33mcommit 14a9172a2d39ea30b28c15699609123d3f1b5f12[m
+Author: sayooj <sayoojcs725@gmail.com>
+Date:   Thu Dec 3 23:11:43 2026 +0530
+
+    chore: initialize maven project structure and entry point
+
+[33mcommit 3be0e8a10a26d2fbebf74f8d96e24b60ba9fdeb9[m
+Author: sayooj <sayoojcs725@gmail.com>
+Date:   Thu Dec 3 21:32:52 2026 +0530
+
+    chore: add root gitignore
