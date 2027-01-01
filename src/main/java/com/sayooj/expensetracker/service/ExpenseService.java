@@ -63,5 +63,15 @@ public class ExpenseService {
         return getExpenseByMonth(year,month).stream().map(expense -> expense.getAmount()).reduce(BigDecimal.ZERO,BigDecimal::add);
     }
 
+    public boolean updateExpenseById(Long id,Expense expense){
+        if(id==null){
+            throw new IllegalArgumentException("the id can't be null");
+        }
+        if(!expenseRepository.updateById(id, expense)){
+            throw new ExpenseNotFoundException("the expense with "+id+" does not exists");
+        }
+        return true;
+    }
+
 
 }

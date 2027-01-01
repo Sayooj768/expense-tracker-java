@@ -10,4 +10,5 @@ Expense save(Expense expense);
 List<Expense> findAll();
 Optional<Expense> findById(Long id);
 boolean deleteById(Long id);
+boolean updateById(Long id,Expense expense);
 }

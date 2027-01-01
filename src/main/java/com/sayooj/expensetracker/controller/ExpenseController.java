@@ -34,6 +34,13 @@ public class ExpenseController {
         expenseService.deleteExpense(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{id}")
+    public  ResponseEntity<Void> updateExpense(@PathVariable Long id,@Valid @RequestBody CreateExpenseRequest request){
+        Expense expense=new Expense(id,request.amount(),request.category(),request.description(),request.date());
+        expenseService.updateExpenseById(id,expense);
+        return  ResponseEntity.noContent().build();
+    }
 }
 
 

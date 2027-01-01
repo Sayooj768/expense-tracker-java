@@ -27,4 +27,9 @@ public class InMemoryExpenseRepository implements ExpenseRepository{
     public boolean deleteById(Long id) {
       return expenses.remove(id)!=null;
     }
+
+    @Override
+    public boolean updateById(Long id, Expense expense) {
+        return false;
+    }
 }

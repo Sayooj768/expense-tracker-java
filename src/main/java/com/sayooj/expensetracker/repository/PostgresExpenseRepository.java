@@ -106,5 +106,24 @@ public class PostgresExpenseRepository implements ExpenseRepository{
 
     }
 
+    @Override
+    public boolean updateById(Long id,Expense expense) {
+        String sql="UPDATE expenses SET description=?,amount=?,category=?,expense_date=? WHERE id=?";
+        try(Connection conn=DriverManager.getConnection(url,user,password);
+            PreparedStatement smnt=conn.prepareStatement(sql);
+        ) {
+            smnt.setString(1,expense.getDescription());
+            smnt.setBigDecimal(2,expense.getAmount());
+            smnt.setString(3,expense.getCategory().name());
+            smnt.setDate(4, Date.valueOf(expense.getDate()));
+
+            smnt.setLong(5,id);
+            int rowsAffected=smnt.executeUpdate();
+            return rowsAffected>0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
 }
