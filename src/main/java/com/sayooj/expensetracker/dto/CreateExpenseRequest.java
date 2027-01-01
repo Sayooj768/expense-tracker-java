@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record CreateExpenseRequest(@NotNull(message = "Amount is required")
-   @Positive(message = "Amount should be greater tha zero") BigDecimal amount,
+   @Positive(message = "Amount should be greater than zero") BigDecimal amount,
    @NotNull(message = "Category can't be null") Category category,
    @NotBlank String description, @NotNull LocalDate date) {
 }
